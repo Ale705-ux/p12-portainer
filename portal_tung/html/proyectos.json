@@ -1,0 +1,32 @@
+[
+  {
+    "nombre": "LAMP en Docker",
+    "subdominio": "lamp",
+    "url": "https://lamp.tungtungsaur.es",
+    "salud": "https://lamp.tungtungsaur.es/health.php",
+    "descripcion": "Imagen propia con Debian, Apache y PHP, publicada en Docker Hub y desplegada junto a MariaDB. Muestra en directo el estado de toda la pila.",
+    "etiquetas": [
+      "Debian",
+      "Apache",
+      "PHP",
+      "MariaDB",
+      "Docker Compose"
+    ],
+    "practica": "Práctica 12 · SRI & SAD",
+    "estado": "activo"
+  },
+  {
+    "nombre": "Portainer",
+    "subdominio": "portainer",
+    "url": "https://portainer.tungtungsaur.es",
+    "salud": "https://portainer.tungtungsaur.es/api/system/status",
+    "descripcion": "Panel web para gestionar Docker en el servidor: contenedores, imágenes, redes, volúmenes y stacks desde el navegador.",
+    "etiquetas": [
+      "Docker",
+      "Portainer CE",
+      "Gestión"
+    ],
+    "practica": "Práctica 12 · SRI & SAD",
+    "estado": "activo"
+  }
+]
