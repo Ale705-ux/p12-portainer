@@ -1,0 +1,19 @@
+# Portainer CE en https://portainer.tungtungsaur.es (publicado por NPM)
+services:
+  portainer:
+    image: portainer/portainer-ce:lts
+    container_name: portainer
+    restart: unless-stopped
+    command: --http-enabled          # interfaz por HTTP en el 9000 (NPM pone el HTTPS)
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock   # acceso al Docker de moria
+      - portainer-data:/data                        # usuarios y configuración
+    networks:
+      - proxy
+
+volumes:
+  portainer-data:
+
+networks:
+  proxy:
+    external: true
