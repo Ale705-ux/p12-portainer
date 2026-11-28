@@ -1,6 +1,6 @@
 # Manual de despliegue · Portainer y portal de proyectos
 
-**Índice:** [1. La idea](#1-la-idea) · [2. Portainer](#2-portainer) · [3. El portal de proyectos](#3-el-portal-de-proyectos) · [4. Añadir un proyecto nuevo](#4-añadir-un-proyecto-nuevo) · [5. Problemas que me encontré](#5-problemas-que-me-encontré) · [6. Reiniciar sin tirar los demás](#6-reiniciar-sin-tirar-los-demás)
+**Índice:** [1. La idea](#1-la-idea) · [2. Portainer](#2-portainer) · [3. El portal de proyectos](#3-el-portal-de-proyectos) · [4. Añadir un proyecto nuevo](#4-añadir-un-proyecto-nuevo) · [5. Reiniciar sin tirar los demás](#5-reiniciar-sin-tirar-los-demás) · [6. ⚠️ Avisos](#6-️-avisos-errores-que-me-encontré)
 
 ---
 
@@ -60,7 +60,7 @@ Para cada proyecto nuevo hacen falta tres cosas: **un registro DNS**, **un stack
 
 ```bash
 mkdir -p ~/stacks/portal_tung && cd ~/stacks/portal_tung   # copiar docker-compose.yml y html/
-chmod -R a+rX html                                          # ver el apartado 5
+chmod -R a+rX html                                          # ver la sección de avisos
 docker compose up -d
 ```
 
@@ -73,17 +73,7 @@ NPM: proxy host `tungtungsaur.es` y `www.tungtungsaur.es` → `http://portal_tun
 3. Su proxy host en NPM con certificado.
 4. Una entrada nueva en `html/proyectos.json` (copiar una existente y cambiar los datos). Lo mejor es que el campo `salud` sea una dirección ligera que no cuente como visita, por ejemplo `/health.php` en el LAMP o `/api/system/status` en Portainer. No hace falta reiniciar nada: el portal lee el JSON cada vez que se carga.
 
-## 5. Problemas que me encontré
-
-| Síntoma | Causa | Solución |
-|---|---|---|
-| `403 Forbidden` (firma `nginx/…`) en el portal | `scp` desde Windows creó la carpeta `html` con permisos `700`, y el usuario `nginx` del contenedor no podía leerla (`Permission denied` en `docker logs`) | `chmod -R a+rX html` (la `X` mayúscula solo da permiso de entrada a las carpetas) |
-| *Internal Error* al pedir el certificado de Portainer | El registro DNS `portainer` aún no existía (`Non-existent domain`) | Crear el registro A, esperar a que resuelva y repetir la petición |
-| `ERR_SSL_UNRECOGNIZED_NAME_ALERT` | El DNS ya funcionaba, pero NPM aún no tenía certificado para ese nombre | Volver a pedir el certificado en la pestaña SSL |
-| Portainer muestra *timed out for security purposes* | Pasaron más de 5 minutos sin crear el administrador | `docker restart portainer` y crearlo enseguida, con el token nuevo |
-| El LAMP sumaba visitas solo | El portal comprobaba la página principal, y cada carga cuenta como visita | Campo `salud` → `health.php` |
-
-## 6. Reiniciar sin tirar los demás
+## 5. Reiniciar sin tirar los demás
 
 | Comando | Qué afecta |
 |---|---|
@@ -93,6 +83,45 @@ NPM: proxy host `tungtungsaur.es` y `www.tungtungsaur.es` → `http://portal_tun
 | `docker compose pull && docker compose up -d` | Actualiza la imagen de ese stack |
 | `docker exec npm nginx -s reload` | Recarga NPM sin cortar ninguna web |
 | `systemctl restart docker` / `reboot` | Todo el servidor: solo como último recurso |
+
+## 6. ⚠️ Avisos: errores que me encontré
+
+Esta sección reúne, aparte del manual, los errores que me encontré durante el despliegue. Cada aviso dice qué se ve, por qué pasa y cómo se soluciona, para reconocerlo rápido si vuelve a salir.
+
+> [!WARNING]
+> **`403 Forbidden` (firma `nginx/…`) en el portal**
+>
+> **Por qué pasa:** `scp` desde Windows creó la carpeta `html` con permisos `700`, y el usuario `nginx` del contenedor no podía leerla (`Permission denied` en `docker logs`)
+>
+> **Solución:** `chmod -R a+rX html` (la `X` mayúscula solo da permiso de entrada a las carpetas)
+
+> [!WARNING]
+> ***Internal Error* al pedir el certificado de Portainer**
+>
+> **Por qué pasa:** El registro DNS `portainer` aún no existía (`Non-existent domain`)
+>
+> **Solución:** Crear el registro A, esperar a que resuelva y repetir la petición
+
+> [!WARNING]
+> **`ERR_SSL_UNRECOGNIZED_NAME_ALERT`**
+>
+> **Por qué pasa:** El DNS ya funcionaba, pero NPM aún no tenía certificado para ese nombre
+>
+> **Solución:** Volver a pedir el certificado en la pestaña SSL
+
+> [!WARNING]
+> **Portainer muestra *timed out for security purposes***
+>
+> **Por qué pasa:** Pasaron más de 5 minutos sin crear el administrador
+>
+> **Solución:** `docker restart portainer` y crearlo enseguida, con el token nuevo
+
+> [!WARNING]
+> **El LAMP sumaba visitas solo**
+>
+> **Por qué pasa:** El portal comprobaba la página principal, y cada carga cuenta como visita
+>
+> **Solución:** Campo `salud` → `health.php`
 
 ---
 
