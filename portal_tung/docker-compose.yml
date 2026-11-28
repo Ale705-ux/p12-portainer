@@ -1,4 +1,4 @@
-# ~/stacks/portal_tung/docker-compose.yml - Portal de proyectos de tungtungsaur.es
+# ~/stacks/portal_tung/docker-compose.yml - Portal principal de Erebor Systems (ereborsystems.com)
 services:
   portal_tung:
     image: nginx:alpine
