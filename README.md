@@ -1,11 +1,17 @@
-# p12-portainer · Portainer y portal de proyectos en tungtungsaur.es
+# p12-portainer · Portainer y portal principal de Erebor Systems
 
-Dos stacks de Docker publicados con **Nginx Proxy Manager** en el dominio `tungtungsaur.es` (ampliación de la Práctica 12 de 2º ASIR):
+> **Dominios actualizados (noviembre de 2026).** Este despliegue se hizo con los dominios de la práctica, que son los que aparecen en los ficheros y en el manual. Ahora está publicado en el dominio de mi empresa, **ereborsystems.com** (Erebor Systems):
+>
+> - `tungtungsaur.es` (portal) → https://ereborsystems.com y https://www.ereborsystems.com
+> - `portainer.tungtungsaur.es` → no cambia
+
+
+Dos stacks de Docker publicados con **Nginx Proxy Manager** (ampliación de la Práctica 12 de 2º ASIR):
 
 | Stack | Qué es | URL |
 |---|---|---|
 | **portainer** | Panel web para gestionar el Docker del servidor | https://portainer.tungtungsaur.es |
-| **portal_tung** | Portal de proyectos con un mapa en directo (sistema solar) que comprueba si cada proyecto está en línea | https://tungtungsaur.es |
+| **portal_tung** | Portal principal de Erebor Systems: reúne todos los proyectos y sus subproyectos, con un mapa en directo (sistema solar con lunas) que comprueba si cada uno está en línea | https://ereborsystems.com |
 
 **Manual paso a paso:** [MANUAL.md](MANUAL.md)
 

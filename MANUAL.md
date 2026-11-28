@@ -1,5 +1,11 @@
 # Manual de despliegue · Portainer y portal de proyectos
 
+> **Dominios actualizados (noviembre de 2026).** Este despliegue se hizo con los dominios de la práctica, que son los que aparecen en los ficheros y en el manual. Ahora está publicado en el dominio de mi empresa, **ereborsystems.com** (Erebor Systems):
+>
+> - `tungtungsaur.es` (portal) → https://ereborsystems.com y https://www.ereborsystems.com
+> - `portainer.tungtungsaur.es` → no cambia
+
+
 **Índice:** [1. La idea](#1-la-idea) · [2. Portainer](#2-portainer) · [3. El portal de proyectos](#3-el-portal-de-proyectos) · [4. Añadir un proyecto nuevo](#4-añadir-un-proyecto-nuevo) · [5. Reiniciar sin tirar los demás](#5-reiniciar-sin-tirar-los-demás) · [6. ⚠️ Avisos](#6-️-avisos-errores-que-me-encontré)
 
 ---
@@ -64,7 +70,7 @@ chmod -R a+rX html                                          # ver la sección de
 docker compose up -d
 ```
 
-NPM: proxy host `tungtungsaur.es` y `www.tungtungsaur.es` → `http://portal_tung:80`, con certificado.
+NPM: proxy host `tungtungsaur.es` y `www.tungtungsaur.es` → `http://portal_tung:80`, con certificado. Ahora el mismo destino se publica como `ereborsystems.com` y `www.ereborsystems.com`.
 
 ## 4. Añadir un proyecto nuevo
 
