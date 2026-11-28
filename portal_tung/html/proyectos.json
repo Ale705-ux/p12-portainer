@@ -1,9 +1,41 @@
 [
   {
+    "nombre": "Infraestructura NPM",
+    "subdominio": "infra",
+    "url": "https://infra.ereborsystems.com",
+    "descripcion": "El centro de la plataforma: Nginx Proxy Manager reparte el tráfico de todos los subdominios y gestiona sus certificados. Junto a él, la monitorización y la atención de incidencias.",
+    "etiquetas": [
+      "Nginx Proxy Manager",
+      "Let's Encrypt",
+      "Docker Compose"
+    ],
+    "practica": "Práctica 12 · SRI & SAD",
+    "subproyectos": [
+      {
+        "nombre": "Nginx Proxy Manager",
+        "subdominio": "npm",
+        "url": "https://npm.infra.ereborsystems.com",
+        "host": "npm.infra.ereborsystems.com"
+      },
+      {
+        "nombre": "Uptime Kuma",
+        "subdominio": "ukuma",
+        "url": "https://ukuma.infra.ereborsystems.com",
+        "host": "ukuma.infra.ereborsystems.com"
+      },
+      {
+        "nombre": "osTicket",
+        "subdominio": "osticket",
+        "url": "https://osticket.infra.ereborsystems.com",
+        "host": "osticket.infra.ereborsystems.com"
+      }
+    ]
+  },
+  {
     "nombre": "LAMP en Docker",
     "subdominio": "lamp",
-    "url": "https://lamp.tungtungsaur.es",
-    "salud": "https://lamp.tungtungsaur.es/health.php",
+    "url": "https://lamp.ereborsystems.com",
+    "salud": "https://lamp.ereborsystems.com/health.php",
     "descripcion": "Imagen propia con Debian, Apache y PHP, publicada en Docker Hub y desplegada junto a MariaDB. Muestra en directo el estado de toda la pila.",
     "etiquetas": [
       "Debian",
@@ -12,12 +44,32 @@
       "MariaDB",
       "Docker Compose"
     ],
+    "practica": "Práctica 12 · SRI & SAD"
+  },
+  {
+    "nombre": "Apache on-premise",
+    "subdominio": "apache",
+    "url": "https://apache.ereborsystems.com",
+    "descripcion": "Apache instalado directamente en el servidor, sin contenedores, publicado a través del proxy inverso. Incluye una carpeta WebDAV protegida.",
+    "etiquetas": [
+      "Apache",
+      "WebDAV",
+      "On-premise"
+    ],
     "practica": "Práctica 12 · SRI & SAD",
-    "estado": "activo"
+    "subproyectos": [
+      {
+        "nombre": "Cripta (WebDAV)",
+        "subdominio": "crypta",
+        "host": "crypta.apache.ereborsystems.com",
+        "url": "https://crypta.apache.ereborsystems.com"
+      }
+    ]
   },
   {
     "nombre": "Portainer",
     "subdominio": "portainer",
+    "host": "portainer.tungtungsaur.es",
     "url": "https://portainer.tungtungsaur.es",
     "salud": "https://portainer.tungtungsaur.es/api/system/status",
     "descripcion": "Panel web para gestionar Docker en el servidor: contenedores, imágenes, redes, volúmenes y stacks desde el navegador.",
@@ -26,7 +78,6 @@
       "Portainer CE",
       "Gestión"
     ],
-    "practica": "Práctica 12 · SRI & SAD",
-    "estado": "activo"
+    "practica": "Práctica 12 · SRI & SAD"
   }
 ]

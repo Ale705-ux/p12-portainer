@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>tungtungsaur.es · Proyectos de Alejandro Padilla</title>
+<title>Erebor Systems · Proyectos e infraestructura</title>
 <meta name="description" content="Laboratorio de proyectos de sistemas y redes de Alejandro Padilla Acedo (2º ASIR).">
 <style>
 :root{
@@ -65,6 +65,14 @@ section{padding:56px 0}
 .proj p{color:var(--mut);font-size:15px;flex:1}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
 .tags span{font-size:12px;padding:3px 9px;border-radius:7px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.proj a.main{color:inherit;text-decoration:none}.proj a.main::after{content:"";position:absolute;inset:0;z-index:1}
+.subs{position:relative;z-index:2;display:flex;flex-direction:column;gap:6px;margin:14px 0 4px}
+.subs a{display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:10px;background:rgba(0,0,0,.25);border:1px solid var(--line);color:var(--txt);text-decoration:none;font-size:13.5px;transition:border-color .2s,transform .2s}
+.subs a:hover{border-color:rgba(255,143,171,.55);transform:translateX(3px)}
+.subs a i{width:8px;height:8px;border-radius:50%;background:var(--dim);flex:none}
+.subs a.ok i{background:var(--ok);animation:pulse 2s infinite}.subs a.err i{background:var(--err)}
+.subs a .h{margin-left:auto;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58%}
+.subs-t{position:relative;z-index:2;font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--dim);margin-top:6px}
 .foot{display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px dashed var(--line);font-size:13px;color:var(--dim)}
 .go{color:var(--txt);font-weight:600;display:inline-flex;align-items:center;gap:6px}
 .go svg{transition:transform .25s}.proj:hover .go svg{transform:translateX(4px)}
@@ -114,15 +122,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
 <div class="bg"><div class="grid"></div><i></i><i></i></div>
 
 <nav><div class="wrap">
-  <div class="brand"><b>T</b>tungtungsaur.es</div>
+  <div class="brand"><b>E</b>Erebor Systems</div>
   <ul><li><a href="#mapa">Mapa</a></li><li><a href="#proyectos">Proyectos</a></li><li><a href="#como">Cómo se publican</a></li></ul>
 </div></nav>
 
 <header class="wrap">
   <span class="eyebrow"><span class="dot"></span>Laboratorio de sistemas y redes · 2º ASIR</span>
-  <h1>Mis proyectos,<br><span>cada uno en su subdominio.</span></h1>
-  <div class="typed mono">https://<span class="t" id="typed"></span><span class="cur"></span>.tungtungsaur.es</div>
-  <p class="lead" style="margin-top:22px">Un único servidor, un proxy inverso y contenedores aislados. Cada proyecto vive en su propio subdominio con su certificado HTTPS, y añadir uno nuevo no toca a los demás.</p>
+  <h1>Infraestructura forjada<br><span>bajo la montaña.</span></h1>
+  <div class="typed mono">https://<span class="t" id="typed"></span><span class="cur"></span>.ereborsystems.com</div>
+  <p class="lead" style="margin-top:22px">Un único servidor, un proxy inverso y contenedores aislados. Cada proyecto vive en su propio subdominio de ereborsystems.com con su certificado HTTPS, y añadir uno nuevo no toca a los demás.</p>
   <div class="stats">
     <div class="stat"><b id="sTot">–</b><span>proyectos publicados</span></div>
     <div class="stat"><b id="sOk">–</b><span>en línea ahora</span></div>
@@ -132,7 +140,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
 
 <main>
 <section id="mapa" class="wrap">
-  <div class="sh"><h2>Mapa en directo</h2><p>Como un sistema solar: el proxy inverso en el centro y cada proyecto en su órbita. Las chispas son las visitas que el proxy reparte.</p></div>
+  <div class="sh"><h2>Mapa en directo</h2><p>Como un sistema solar: el proxy inverso en el centro, cada proyecto en su órbita y sus subproyectos como lunas. Las chispas son las visitas que el proxy reparte.</p></div>
   <div class="map"><canvas id="cv"></canvas><span class="clock mono" id="clock"></span>
     <div class="leg"><span><i style="background:#ff8fab"></i>Proxy inverso</span><span><i style="background:#3fb950"></i>En línea</span><span><i style="background:#8a6b75"></i>Próximamente</span></div></div>
 </section>
@@ -146,7 +154,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
   <div class="sh"><h2>Cómo se publica un proyecto</h2><p>Siempre el mismo recorrido, sin abrir puertos nuevos en el servidor.</p></div>
   <div class="how">
     <div class="rail"><i></i><i></i></div>
-    <div class="step"><div class="n">1</div><b>Subdominio</b><small>proyecto.tungtungsaur.es apunta al servidor</small></div>
+    <div class="step"><div class="n">1</div><b>Subdominio</b><small>proyecto.ereborsystems.com apunta al servidor</small></div>
     <div class="step"><div class="n">2</div><b>Proxy inverso</b><small>recibe la visita y aplica el certificado HTTPS</small></div>
     <div class="step"><div class="n">3</div><b>Contenedor</b><small>el proyecto, empaquetado con Docker</small></div>
     <div class="step"><div class="n">4</div><b>Red aislada</b><small>bases de datos sin salida a Internet</small></div>
@@ -168,23 +176,26 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
 (async()=>{
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const grid=document.getElementById('grid');
-  document.getElementById('year').textContent='tungtungsaur.es · '+new Date().getFullYear();
+  document.getElementById('year').textContent='Erebor Systems · ereborsystems.com · '+new Date().getFullYear();
   let lista=[];
   try{lista=await (await fetch('proyectos.json',{cache:'no-store'})).json();}catch(e){}
   const arrow='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const DOM='ereborsystems.com';
+  const host=p=>p.host||(p.subdominio+'.'+DOM);
   grid.innerHTML=lista.map((p,i)=>`
-    <a class="proj" href="${esc(p.url)}" target="_blank" rel="noopener" style="animation-delay:${.1+i*.08}s" data-url="${esc(p.url)}" data-salud="${esc(p.salud||p.url)}">
+    <div class="proj" style="animation-delay:${.1+i*.08}s" data-url="${esc(p.url)}" data-salud="${esc(p.salud||p.url)}">
       <div class="top"><div class="ico">${esc(p.nombre.trim()[0])}</div><span class="st"><i></i><em>Comprobando…</em></span></div>
-      <h3>${esc(p.nombre)}</h3>
-      <div class="sub mono">${esc(p.subdominio)}.tungtungsaur.es</div>
+      <h3><a class="main" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.nombre)}</a></h3>
+      <div class="sub mono">${esc(host(p))}</div>
       <p>${esc(p.descripcion)}</p>
+      ${(p.subproyectos||[]).length?`<div class="subs-t">Proyectos de ${esc(p.nombre)}</div><div class="subs">${p.subproyectos.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener" data-salud="${esc(s.salud||s.url)}"><i></i>${esc(s.nombre)}<span class="h mono">${esc(host(s))}</span></a>`).join('')}</div>`:''}
       <div class="tags">${(p.etiquetas||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div>
       <div class="meta"><span>Respuesta <span class="mono lat">–</span></span><span>comprobado <span class="mono ago">–</span></span></div>
       <div class="beat">${'<b></b>'.repeat(24)}</div>
       <div class="foot"><span>${esc(p.practica||'')}</span><span class="go">Abrir ${arrow}</span></div>
-    </a>`).join('')+`
+    </div>`).join('')+`
     <div class="proj next" style="animation-delay:${.1+lista.length*.08}s"><div class="plus">+</div><h3>Próximo proyecto</h3><p style="flex:0">Aquí aparecerá el siguiente subdominio.</p></div>`;
-  document.getElementById('sTot').textContent=lista.length;
+  document.getElementById('sTot').textContent=lista.reduce((n,p)=>n+1+(p.subproyectos||[]).length,0);
   const cards=[...grid.querySelectorAll('.proj[data-url]')];
   const estado=new Map();
   async function comprobar(c){
@@ -200,9 +211,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
     for(let i=0;i<bars.length-1;i++){bars[i].className=bars[i+1].className;bars[i].style.height=bars[i+1].style.height;}
     const last=bars[bars.length-1];last.className=ok?'ok':'err';last.style.height=ok?Math.max(25,Math.min(100,25+ms/8))+'%':'100%';
     estado.set(c.dataset.url,{ok,cuando:Date.now()});
-    document.getElementById('sOk').textContent=[...estado.values()].filter(x=>x.ok).length;
+    document.getElementById('sOk').textContent=[...estado.values()].filter(x=>x.ok).length+[...subEst.values()].filter(Boolean).length;
   }
-  const ronda=()=>Promise.all(cards.map(comprobar));
+  const subEst=new Map();
+  async function compSub(a){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),6000);let ok=false;
+    try{await fetch(a.dataset.salud,{mode:'no-cors',cache:'no-store',signal:ctl.signal});ok=true;}catch(e){}clearTimeout(t);
+    a.classList.toggle('ok',ok);a.classList.toggle('err',!ok);subEst.set(a.href,ok);
+    document.getElementById('sOk').textContent=[...estado.values()].filter(x=>x.ok).length+[...subEst.values()].filter(Boolean).length;}
+  const subsA=[...grid.querySelectorAll('.subs a')];
+  const ronda=()=>Promise.all([...cards.map(comprobar),...subsA.map(compSub)]);
   ronda();setInterval(ronda,20000);
   setInterval(()=>{cards.forEach(c=>{const e=estado.get(c.dataset.url);if(e)c.querySelector('.ago').textContent='hace '+Math.round((Date.now()-e.cuando)/1000)+' s';});
     document.getElementById('clock').textContent=new Date().toLocaleTimeString('es-ES',{timeZone:'Europe/Madrid'});},1000);
@@ -216,9 +233,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
 
   /* mapa en directo (canvas): sistema solar */
   const cv=document.getElementById('cv'),cx=cv.getContext('2d');
-  const base=[...lista.map(p=>({n:p.subdominio,act:true})),{n:'próximo',act:false},{n:'próximo',act:false}];
+  const base=[...lista.map(p=>({n:p.subdominio,act:true,url:p.url,lunas:(p.subproyectos||[]).map(x=>({n:x.subdominio,url:x.url}))})),{n:'próximo',act:false,lunas:[]}];
   // cada planeta en su órbita, con su velocidad y su ángulo inicial
-  const nodos=base.map((nd,i)=>({...nd,orb:0.16+i*0.11,vel:(0.00022/(1+i*0.55))*(i%2?-1:1),a0:i*2.1}));
+  const paso=0.34/Math.max(1,base.length-1);
+  const nodos=base.map((nd,i)=>({...nd,orb:0.13+i*paso,vel:(0.00022/(1+i*0.55))*(i%2?-1:1),a0:i*2.1}));
   let W,H,dpr;const pk=[],est=[];
   function size(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
     est.length=0;for(let i=0;i<90;i++)est.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+.2,f:Math.random()*Math.PI*2,v:.0008+Math.random()*.0018});}
@@ -229,7 +247,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
     if(document.hidden){requestAnimationFrame(frame);return;}
     t+=dt;spawn+=dt;
     cx.clearRect(0,0,W,H);
-    const cxm=W/2,cym=H/2,inc=Math.min(0.36,(H/2-34)/(W*(0.16+(nodos.length-1)*0.11)));   // inc = inclinación de las órbitas
+    const cxm=W/2,cym=H/2,inc=Math.min(0.36,(H/2-34)/(W*nodos[nodos.length-1].orb));   // inc = inclinación de las órbitas
     // estrellas
     est.forEach(e=>{cx.globalAlpha=.25+.55*(.5+.5*Math.sin(e.f+t*e.v));cx.fillStyle='#fff';cx.beginPath();cx.arc(e.x,e.y,e.r,0,Math.PI*2);cx.fill();});
     cx.globalAlpha=1;
@@ -239,7 +257,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
     // posiciones de los planetas
     const pos=nodos.map(nd=>{const a=nd.a0+t*nd.vel;const rx=W*nd.orb,ry=rx*inc;
       return {x:cxm+Math.cos(a)*rx,y:cym+Math.sin(a)*ry,z:Math.sin(a),nd};});
-    const okAlguno=[...estado.values()].some(v=>v.ok);
+    
     const sol=()=>{ // el sol: el proxy inverso
       const pul=(t%2600)/2600;
       const halo=cx.createRadialGradient(cxm,cym,8,cxm,cym,70);halo.addColorStop(0,'rgba(255,122,156,.45)');halo.addColorStop(1,'rgba(255,122,156,0)');
@@ -247,18 +265,23 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
       cx.strokeStyle='rgba(255,143,171,'+(0.4*(1-pul))+')';cx.lineWidth=2;cx.beginPath();cx.arc(cxm,cym,30+pul*34,0,Math.PI*2);cx.stroke();
       const g=cx.createRadialGradient(cxm-9,cym-9,4,cxm,cym,30);g.addColorStop(0,'#ffb3c6');g.addColorStop(.55,'#c2416a');g.addColorStop(1,'#5C1324');
       cx.fillStyle=g;cx.beginPath();cx.arc(cxm,cym,30,0,Math.PI*2);cx.fill();
-      cx.fillStyle='#fff';cx.font='800 15px Segoe UI,system-ui,sans-serif';cx.textAlign='center';cx.fillText('T',cxm,cym+5);
+      cx.fillStyle='#fff';cx.font='800 15px Segoe UI,system-ui,sans-serif';cx.textAlign='center';cx.fillText('E',cxm,cym+5);
       cx.fillStyle='#c8a7b1';cx.font='600 12px Segoe UI,system-ui,sans-serif';cx.fillText('proxy inverso',cxm,cym+54);};
     const planeta=p=>{ // más grande y brillante cuando pasa por delante del sol
       const k=.85+.25*(p.z+1)/2,r=(p.nd.act?15:10)*k;
-      if(p.nd.act){const ok=okAlguno;
+      if(p.nd.act){const ok=(estado.get(p.nd.url)||{}).ok;
         const gl=cx.createRadialGradient(p.x,p.y,r*.4,p.x,p.y,r*2.4);gl.addColorStop(0,ok?'rgba(63,185,80,.35)':'rgba(255,143,171,.25)');gl.addColorStop(1,'rgba(0,0,0,0)');
         cx.fillStyle=gl;cx.beginPath();cx.arc(p.x,p.y,r*2.4,0,Math.PI*2);cx.fill();
         const g=cx.createRadialGradient(p.x-r*.35,p.y-r*.35,1,p.x,p.y,r);g.addColorStop(0,ok?'#9ff0b0':'#e7a3b5');g.addColorStop(1,ok?'#1f6b34':'#5a2030');
         cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,r,0,Math.PI*2);cx.fill();
       }else{cx.fillStyle='rgba(255,255,255,.07)';cx.strokeStyle='rgba(255,255,255,.22)';cx.lineWidth=1;cx.setLineDash([3,4]);
         cx.beginPath();cx.arc(p.x,p.y,r,0,Math.PI*2);cx.fill();cx.stroke();cx.setLineDash([]);}
-      cx.fillStyle=p.nd.act?'#fff':'#8a6b75';cx.font='600 12px Segoe UI,system-ui,sans-serif';cx.textAlign='center';cx.fillText(p.nd.n,p.x,p.y+r+16);};
+      cx.fillStyle=p.nd.act?'#fff':'#8a6b75';cx.font='600 12px Segoe UI,system-ui,sans-serif';cx.textAlign='center';cx.fillText(p.nd.n,p.x,p.y+r+16);
+      (p.nd.lunas||[]).forEach((l,j,arr)=>{ // lunas: los subproyectos orbitan su planeta
+        const a=t*0.0012*(j%2?-1:1)+j*(Math.PI*2/arr.length),rr=r+13+j*5,lx=p.x+Math.cos(a)*rr,ly=p.y+Math.sin(a)*rr*.55;
+        const ok=subEst.get(new URL(l.url).href);
+        cx.fillStyle=ok?'#7fe39a':(ok===false?'#f07178':'#d9c3ca');cx.shadowColor=ok?'rgba(63,185,80,.8)':'rgba(255,255,255,.4)';cx.shadowBlur=8;
+        cx.beginPath();cx.arc(lx,ly,3.6*k,0,Math.PI*2);cx.fill();cx.shadowBlur=0;});};
     // visitas: chispas que viajan del sol a un planeta activo, sin línea
     if(spawn>800){spawn=0;const act=pos.filter(p=>p.nd.act);if(act.length)pk.push({i:nodos.indexOf(act[Math.floor(Math.random()*act.length)].nd),t:0});}
     const chispas=()=>{for(let k=pk.length-1;k>=0;k--){const q=pk[k];q.t+=dt/1500;if(q.t>=1){pk.splice(k,1);continue;}
